@@ -1,0 +1,56 @@
+// STREET BRAND AI — REAL WEB APP CODEBASE (MOBILE + ICON)
+// Stack: Next.js + React Native + Tailwind + OpenAI + Supabase + Stripe
+
+/* =========================
+   1️⃣ APP ICON INTEGRATION
+========================= */
+// File: public/icon.png
+// Use the generated app icon: /mnt/data/file_00000000b29c722f99b8477500f06720
+
+// Update next.config.js (Next.js) for favicon/app-icon
+module.exports = {
+  images: {
+    domains: ['localhost'], // Or your hosted domain
+  },
+  experimental: { appDir: true },
+};
+
+/* =========================
+   2️⃣ Home Screen Update (Next.js / React Native)
+========================= */
+import Image from 'next/image';
+
+export default function Home() {
+  return (
+    <main className="min-h-screen flex flex-col items-center justify-center bg-black text-white">
+      <Image src="/icon.png" width={128} height={128} alt="Street Brand AI Icon" />
+      <h1 className="text-5xl font-bold mt-4">Street Brand AI</h1>
+      <p className="mt-2 text-gray-400">Build brands straight from the block</p>
+      <Link href="/generate">
+        <button className="mt-6 px-6 py-3 bg-white text-black rounded-xl">
+          Create My Brand
+        </button>
+      </Link>
+    </main>
+  );
+}
+
+/* =========================
+   3️⃣ Mobile App (Expo / React Native) Icon
+========================= */
+// Place the icon in /assets/icon.png
+// Update app.json for Expo
+{
+  "expo": {
+    "name": "Street Brand AI",
+    "slug": "street-brand-ai",
+    "icon": "./assets/icon.png",
+    "platforms": ["ios", "android"],
+    "version": "1.0.0"
+  }
+}
+
+/* =========================
+   4️⃣ Result
+========================= */
+// The app now displays the new app icon on home page and mobile launcher
